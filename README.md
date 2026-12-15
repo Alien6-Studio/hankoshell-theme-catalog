@@ -43,13 +43,17 @@ mkdir -p artifacts
 npm pack --pack-destination artifacts
 ```
 
-Download the versioned archive, source metadata and SHA-256 checksums from the [v0.1.0 release](https://github.com/Alien6-Studio/hankoshell-theme-catalog/releases/tag/v0.1.0). npm registry publishing is not enabled. Install a downloaded archive with `npm install /path/to/alien6-hankoshell-theme-catalog-0.1.0.tgz`.
+The package is published on npm with build provenance. Each [GitHub release](https://github.com/Alien6-Studio/hankoshell-theme-catalog/releases) also carries the archive, source metadata and SHA-256 checksums.
+
+```sh
+npm install @alien6-studio/hankoshell-theme-catalog
+```
 
 The single build script validates the documents, shares repeated media and emits a self-contained package with public TypeScript declarations and source provenance. Repeated photographs are shared in its JavaScript modules; projects retain portable raster data when materialized. Original photographs remain in this repository. `dist/source.json` records the repository, version, source revision and a SHA-256 fingerprint of the source snapshot.
 
 ```js
-import {catalogue, pageTemplates, nativeThemes} from '@alien6/hankoshell-theme-catalog';
-import {frameCss} from '@alien6/hankoshell-theme-catalog/frames';
+import {catalogue, pageTemplates, nativeThemes} from '@alien6-studio/hankoshell-theme-catalog';
+import {frameCss} from '@alien6-studio/hankoshell-theme-catalog/frames';
 
 const theme = catalogue.themes.find(theme => theme.id === 'bloom');
 const pages = Object.fromEntries(theme.templates.map(template =>
@@ -61,16 +65,15 @@ The package also exports `translations`, asset metadata, `catalog.json`, `source
 
 ## Update the builder
 
-Pass an explicitly built archive to the builder; no implicit sibling path is used:
+The builder pins an exact published version. Release the catalogue first, then raise the pin in both builder packages:
 
 ```sh
 # In hankoshell-keycloak-theme-builder
-npm run catalog:update -- /path/to/alien6-hankoshell-theme-catalog-0.1.0.tgz
-npm run build
-npm run build:site --prefix studio
+npm install --save-exact @alien6-studio/hankoshell-theme-catalog@<version>
+npm install --save-exact --prefix studio @alien6-studio/hankoshell-theme-catalog@<version>
 ```
 
-The update command pins the archive by SHA-256, records its provenance and updates both lockfiles. Published builder packages bundle the reviewed catalogue at build time and work without this repository or a runtime catalogue request.
+The lockfiles record the registry integrity hash. Published builder packages bundle the reviewed catalogue at build time and work without this repository or a runtime catalogue request.
 
 ## Contribute
 
