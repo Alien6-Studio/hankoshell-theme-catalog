@@ -1,6 +1,6 @@
 # HankoShell Theme Catalogue
 
-[![Catalogue CI](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/ci.yml/badge.svg)](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/ci.yml) [![CodeQL](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/codeql.yml/badge.svg)](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/codeql.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Catalogue CI](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/ci.yml/badge.svg)](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/ci.yml) [![CodeQL](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/codeql.yml/badge.svg)](https://github.com/Alien6-Studio/hankoshell-theme-catalog/actions/workflows/codeql.yml) [![npm](https://img.shields.io/npm/v/@alien6-studio/hankoshell-theme-catalog?label=npm)](https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-catalog) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 The canonical source of reusable themes for Hanko Theme Studio, licensed under Apache-2.0. Theme documents, photographs, font assets, translations and authored layout recipes are maintained here. The builder owns the editor and export engines and consumes a pinned catalogue package.
 
@@ -65,7 +65,7 @@ The package also exports `translations`, asset metadata, `catalog.json`, `source
 
 ## Update the builder
 
-The builder pins an exact published version. Release the catalogue first, then raise the pin in both builder packages:
+The builder, Studio and catalogue share one version number; the builder pins the catalogue release of its own version. Release the catalogue first, then raise the pin in both builder packages:
 
 ```sh
 # In hankoshell-keycloak-theme-builder
