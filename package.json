@@ -1,8 +1,11 @@
 {
-  "name": "@alien6/hankoshell-theme-catalog",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@alien6-studio/hankoshell-theme-catalog",
+  "version": "0.2.0",
   "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "engines": {
     "node": ">=22"
   },

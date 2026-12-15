@@ -14,21 +14,21 @@ try{
  execFileSync('npm',['install','--ignore-scripts','--no-audit','--no-fund',join(work,archive.filename)],{cwd:app,stdio:'pipe',env});
  await writeFile(join(app,'check.mjs'),`import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {catalogue,pageTemplates,nativeThemes,assets,translations} from '@alien6/hankoshell-theme-catalog';
-import {frameCss} from '@alien6/hankoshell-theme-catalog/frames';
-const contracts=createRequire(import.meta.url)('@alien6/hankoshell-theme-catalog/contracts');
+import {catalogue,pageTemplates,nativeThemes,assets,translations} from '@alien6-studio/hankoshell-theme-catalog';
+import {frameCss} from '@alien6-studio/hankoshell-theme-catalog/frames';
+const contracts=createRequire(import.meta.url)('@alien6-studio/hankoshell-theme-catalog/contracts');
 assert.equal(catalogue.themes.length,16);assert.equal(Object.keys(pageTemplates).length,288);assert.equal(Object.keys(assets).length,8);assert.equal(Object.keys(translations.locales).length,8);
 for(const theme of catalogue.themes){assert.ok(frameCss.includes('[data-hanko-frame='+theme.id+']'));assert.equal(contracts.validate('theme',nativeThemes[theme.id]).valid,true);for(const template of theme.templates)assert.equal(contracts.validate('page',pageTemplates[template.path]).valid,true);}
 `);
  execFileSync(process.execPath,[join(app,'check.mjs')],{cwd:app,stdio:'inherit',env});
- await writeFile(join(app,'types.ts'),`import {catalogue,pageTemplates,translations} from '@alien6/hankoshell-theme-catalog';
-import {frameCss} from '@alien6/hankoshell-theme-catalog/frames';
+ await writeFile(join(app,'types.ts'),`import {catalogue,pageTemplates,translations} from '@alien6-studio/hankoshell-theme-catalog';
+import {frameCss} from '@alien6-studio/hankoshell-theme-catalog/frames';
 const theme=catalogue.themes[0];const title:string=theme.name;const page:unknown=pageTemplates[theme.templates[0].path];const french:string=translations.locales.fr.label;const styles:string=frameCss;
 console.log(title,page,french,styles);
 `);
  const compiler=resolve(dirname(require.resolve('typescript/package.json')),require('typescript/package.json').bin.tsc);
  execFileSync(process.execPath,[compiler,'--strict','--noEmit','--target','ES2022','--module','NodeNext','--moduleResolution','NodeNext',join(app,'types.ts')],{cwd:app,stdio:'inherit',env});
- const metadata=JSON.parse(await readFile(join(app,'node_modules/@alien6/hankoshell-theme-catalog/package.json'),'utf8'));
+ const metadata=JSON.parse(await readFile(join(app,'node_modules/@alien6-studio/hankoshell-theme-catalog/package.json'),'utf8'));
  assert.equal(metadata.dependencies.react,undefined);
  console.log('Isolated archive passed: all public exports, 288 validated pages and TypeScript declarations without JSON-module flags or a builder checkout.');
 }finally{await rm(work,{recursive:true,force:true});}

@@ -87,5 +87,5 @@ test('theme documents embed portable photography and retain the font notices',as
   }
   assert.doesNotMatch(JSON.stringify(pages),/https?:\/\/[^"\s]+\.(?:png|svg|webp)/);
  }
- assert.match(await readFile(require.resolve('@alien6/hankoshell-theme-catalog/font-notices.txt'),'utf8'),/SIL OPEN FONT LICENSE/);
+ assert.match(await readFile(require.resolve('@alien6-studio/hankoshell-theme-catalog/font-notices.txt'),'utf8'),/SIL OPEN FONT LICENSE/);
 });
